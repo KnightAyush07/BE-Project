@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Terminal } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, Terminal, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const QuestionGenerator = () => {
+  const navigate = useNavigate();
   const [isGenerating, setIsGenerating] = useState(true);
   const [showQuestions, setShowQuestions] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState(0);
@@ -110,11 +111,19 @@ const QuestionGenerator = () => {
 
         {/* Info Card */}
         <div className="mt-6 p-4 bg-card rounded-lg border border-border">
-          <p className="text-sm text-muted-foreground">
-            <span className="font-semibold text-foreground">AI Question Generator Prototype</span> - 
-            This demo showcases how LLM models can generate technical interview questions 
-            based on candidate profiles and job requirements.
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-semibold text-foreground mb-1">AI Question Generator Prototype</p>
+              <p className="text-sm text-muted-foreground">
+                This demo showcases how LLM models can generate technical interview questions 
+                based on candidate profiles and job requirements.
+              </p>
+            </div>
+            <Button onClick={() => navigate('/hr-dashboard')} className="ml-4">
+              View Dashboard
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </div>
     </div>
