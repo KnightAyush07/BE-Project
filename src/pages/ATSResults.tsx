@@ -1,5 +1,5 @@
-import { Link } from "react-router-dom";
-import { ArrowLeft, User, Code, Briefcase, CheckCircle2 } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { ArrowLeft, User, Code, Briefcase, CheckCircle2, ArrowRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 const ATSResults = () => {
+  const navigate = useNavigate();
   const candidateData = {
     name: "John Doe",
     email: "john.doe@example.com",
@@ -149,6 +150,26 @@ const ATSResults = () => {
                     <span className="text-sm font-medium text-foreground">{keyword}</span>
                   </div>
                 ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Next Step CTA */}
+          <Card className="bg-gradient-to-r from-primary/10 to-primary/5 border-primary/20">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
+                    Generate Interview Questions
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Use AI to create personalized technical questions based on this candidate profile
+                  </p>
+                </div>
+                <Button onClick={() => navigate('/question-generator')} className="ml-4">
+                  Generate Questions
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
               </div>
             </CardContent>
           </Card>
