@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ResumeUpload from "@/components/ResumeUpload";
 import ParsedDetails from "@/components/ParsedDetails";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
 
 const Index = () => {
+  const navigate = useNavigate();
   const [parsedData, setParsedData] = useState<{
     name: string;
     email: string;
@@ -41,6 +45,17 @@ const Index = () => {
           {/* Parsed Details Section */}
           <div className="bg-card rounded-xl shadow-md border border-border p-8">
             <ParsedDetails data={parsedData} />
+            {parsedData && (
+              <div className="mt-6 pt-6 border-t border-border">
+                <Button 
+                  onClick={() => navigate('/ats-results')}
+                  className="w-full"
+                >
+                  View ATS Matching Results
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </div>
+            )}
           </div>
         </div>
       </main>
