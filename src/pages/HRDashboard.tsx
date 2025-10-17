@@ -68,7 +68,7 @@ const HRDashboard = () => {
       <div className="container mx-auto px-6 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-foreground mb-2">
-            HR Dashboard — Multi-Agent AI Framework
+            HR Dashboard
           </h1>
           <p className="text-muted-foreground">
             Real-time insights and analytics for technical hiring
@@ -176,7 +176,7 @@ const HRDashboard = () => {
         {/* Footer Note */}
         <div className="mt-8 p-4 bg-primary/5 border border-primary/20 rounded-lg">
           <p className="text-sm text-muted-foreground text-center">
-            <span className="font-semibold text-foreground">Powered by Multi-Agent AI</span> - 
+            <span className="font-semibold text-foreground">Powered by AI</span> - 
             Combining ATS scoring, resume parsing, and explainable AI for better hiring decisions
           </p>
         </div>

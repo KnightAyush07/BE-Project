@@ -9,7 +9,7 @@ const Header = () => {
             <Brain className="w-6 h-6 text-primary-foreground" />
           </div>
           <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary-dark bg-clip-text text-transparent">
-            Multi-Agent AI Hiring System
+            AI Hiring System
           </h1>
         </div>
       </div>
