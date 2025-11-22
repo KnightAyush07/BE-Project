@@ -1,73 +1,190 @@
-# Welcome to your Lovable project
+# AI Framework for Automated and Explainable Hiring
 
-## Project info
+An intelligent hiring system that automates the technical hiring process using Machine Learning, Generative AI, and Explainable AI (XAI).
 
-**URL**: https://lovable.dev/projects/cac93d52-1822-45b9-8f6f-1a132cf967d0
+## 🎯 Features
 
-## How can I edit this code?
+### Stage-1 (Current Implementation)
+- ✅ **Resume Parsing Module**: Extracts skills, experience, and education using spaCy and BERT
+- ✅ **ATS Scoring Module**: Generates ATS scores using Sentence-BERT and cosine similarity
+- ✅ **GenAI Question Generation**: Creates role-specific MCQs using Gemini or template-based generation
+- ✅ **Modern Frontend**: React + TypeScript + Tailwind CSS with shadcn/ui components
+- ✅ **RESTful API**: FastAPI backend with comprehensive endpoints
 
-There are several ways of editing your application.
+### Future Stages (Planned)
+- 🔄 AI Interview Module with GenAI reasoning
+- 🔄 Explainability Module (XAI) using SHAP and LIME
+- 🔄 Fairness Module with Fairlearn for bias detection
+- 🔄 Online Assessment with AI proctoring
+- 🔄 Full HR Dashboard with analytics
 
-**Use Lovable**
+## 🚀 Quick Start
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/cac93d52-1822-45b9-8f6f-1a132cf967d0) and start prompting.
+### Prerequisites
+- Node.js 18+ and npm
+- Python 3.9+
+- pip (Python package manager)
 
-Changes made via Lovable will be committed automatically to this repo.
+### Frontend Setup
 
-**Use your preferred IDE**
+```bash
+# Install dependencies
+npm install
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Frontend will run on `http://localhost:5173` (or port 8080 as configured)
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### Backend Setup
 
-**Use GitHub Codespaces**
+```bash
+# Navigate to backend directory
+cd backend
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Install Python dependencies
+pip install -r requirements.txt
 
-## What technologies are used for this project?
+# Download spaCy model
+python -m spacy download en_core_web_sm
 
-This project is built with:
+# (Optional) Set Gemini API key for GenAI question generation
+# Windows:
+set GEMINI_API_KEY=your_api_key_here
 
-- Vite
+# Linux/Mac:
+export GEMINI_API_KEY=your_api_key_here
+
+# Run the backend server
+python main.py
+```
+
+Backend API will run on `http://localhost:8000`
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+VITE_API_URL=http://localhost:8000
+GEMINI_API_KEY=your_gemini_api_key_here  # Optional
+```
+
+## 📁 Project Structure
+
+```
+PROJECT/
+├── backend/
+│   ├── main.py                 # FastAPI application
+│   ├── modules/
+│   │   ├── resume_parser.py    # Resume parsing with spaCy & BERT
+│   │   ├── ats_scorer.py       # ATS scoring with Sentence-BERT
+│   │   └── question_generator.py  # GenAI question generation
+│   ├── requirements.txt        # Python dependencies
+│   └── README.md              # Backend documentation
+├── src/
+│   ├── pages/                  # React pages
+│   │   ├── Index.tsx          # Resume upload & parsing
+│   │   ├── ATSResults.tsx     # ATS scoring results
+│   │   ├── QuestionGenerator.tsx  # Question generation
+│   │   └── HRDashboard.tsx    # HR analytics dashboard
+│   ├── components/            # React components
+│   ├── lib/
+│   │   └── api.ts             # API client functions
+│   └── ...
+└── README.md
+```
+
+## 🔌 API Endpoints
+
+### Resume Parsing
+```
+POST /api/resume/parse
+Content-Type: multipart/form-data
+Body: PDF file
+```
+
+### ATS Scoring
+```
+POST /api/ats/score
+Content-Type: application/json
+Body: {
+  "resume_data": {...},
+  "job_description": {...}
+}
+```
+
+### Question Generation
+```
+POST /api/questions/generate
+Content-Type: application/json
+Body: {
+  "role": "Software Engineer",
+  "skills": ["Python", "React"],
+  "experience": "5 years",
+  "num_questions": 5
+}
+```
+
+### Health Check
+```
+GET /api/health
+```
+
+## 📚 Documentation
+
+- **Backend API Docs**: Visit `http://localhost:8000/docs` (Swagger UI) or `http://localhost:8000/redoc` (ReDoc)
+- **Backend README**: See `backend/README.md` for detailed backend setup
+
+## 🛠️ Technologies Used
+
+### Frontend
+- React 18
 - TypeScript
-- React
-- shadcn-ui
+- Vite
 - Tailwind CSS
+- shadcn/ui
+- React Router
+- TanStack Query
 
-## How can I deploy this project?
+### Backend
+- FastAPI
+- spaCy (NLP)
+- Sentence-BERT (Semantic Similarity)
+- Transformers (BERT NER)
+- PyPDF2 (PDF Processing)
+- Google Generative AI (Gemini) - Optional
 
-Simply open [Lovable](https://lovable.dev/projects/cac93d52-1822-45b9-8f6f-1a132cf967d0) and click on Share -> Publish.
+## 🎨 Features Overview
 
-## Can I connect a custom domain to my Lovable project?
+1. **Candidate Registration**: Upload resume in PDF format
+2. **Resume Parsing**: Automatic extraction of skills, experience, education
+3. **ATS Matching**: Score resumes against job descriptions
+4. **Question Generation**: AI-powered MCQ generation for assessments
+5. **HR Dashboard**: Analytics and insights for hiring decisions
 
-Yes, you can!
+## 📝 Notes
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- First run will download ML models (may take time)
+- Sentence-BERT model: ~90MB
+- BERT NER model: ~400MB
+- Ensure sufficient disk space and internet connection
+- Gemini API key is optional - system falls back to template-based generation
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 🤝 Contributing
+
+This is a Stage-1 implementation. Future stages will add:
+- AI Interview scoring
+- XAI reports with SHAP/LIME
+- Fairness metrics with Fairlearn
+- Online assessment with proctoring
+- Enhanced HR dashboard
+
+## 📄 License
+
+Developed by Ayush Gawande
+
+---
+
+For detailed backend setup instructions, see [backend/README.md](backend/README.md)

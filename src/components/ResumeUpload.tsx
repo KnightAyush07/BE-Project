@@ -5,9 +5,10 @@ import { toast } from "sonner";
 
 interface ResumeUploadProps {
   onFileUpload: (file: File) => void;
+  isProcessing?: boolean;
 }
 
-const ResumeUpload = ({ onFileUpload }: ResumeUploadProps) => {
+const ResumeUpload = ({ onFileUpload, isProcessing = false }: ResumeUploadProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -124,10 +125,10 @@ const ResumeUpload = ({ onFileUpload }: ResumeUploadProps) => {
 
       <Button
         onClick={handleSubmit}
-        disabled={!selectedFile}
+        disabled={!selectedFile || isProcessing}
         className="w-full bg-gradient-to-r from-primary to-primary-dark hover:opacity-90 transition-opacity text-primary-foreground font-semibold py-6 text-lg"
       >
-        Submit Resume
+        {isProcessing ? "Processing..." : "Submit Resume"}
       </Button>
     </div>
   );
